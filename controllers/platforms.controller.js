@@ -34,10 +34,11 @@ exports.getById = async (req, res) => {
 // Créer une plateforme
 exports.create = async (req, res) => {
   try {
-    const { name, description } = req.body;
-    if (!name) return res.status(400).json({ error: 'Name is required' });
+    const { name, description, serviceId } = req.body;
+    console.log("from controller "+ req.body);
+    if (!serviceId) return res.status(400).json({ error: 'Name is required' });
 
-    const newPlatform = await Platform.create({ name, description });
+    const newPlatform = await Platform.create(req.body  );
     res.status(201).json(newPlatform);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -47,11 +48,11 @@ exports.create = async (req, res) => {
 // Mettre à jour une plateforme
 exports.update = async (req, res) => {
   try {
-    const { name, description } = req.body;
+    const { name, description,serviceId } = req.body;
     const platform = await Platform.findByPk(req.params.id);
     if (!platform) return res.status(404).json({ error: 'Platform not found' });
 
-    await platform.update({ name, description });
+    await platform.update({ name, description , serviceId });
     res.json(platform);
   } catch (err) {
     res.status(500).json({ error: err.message });

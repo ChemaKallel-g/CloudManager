@@ -8,7 +8,7 @@ console.log('DB_USER:', process.env.DB_USER); // debug
 console.log('DB_HOST:', process.env.DB_HOST); // debug
 
 // Sync database then start server
-db.sequelize.sync({ alter: true }).then(() => {
+db.sequelize.sync({ alter: false }).then(() => {
   console.log("✅ Database synchronisée (modifications appliquées).");
   app.listen(PORT, () => {
     console.log(`🚀 Server running on port ${PORT}`);
